@@ -1,0 +1,43 @@
+{% extends "devices/base.html" %}
+
+{% block title %}Overview | NetPulse{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Network operations</p>
+        <h1>Overview</h1>
+    </div>
+    <a class="button" href="{% url 'admin:devices_device_add' %}">Add Device</a>
+</section>
+
+<section class="metrics" aria-label="Network device summary">
+    <article class="metric-card">
+        <p>Total devices</p>
+        <strong>{{ counts.total }}</strong>
+    </article>
+    <article class="metric-card">
+        <p>Online</p>
+        <strong class="status-online">{{ counts.online }}</strong>
+    </article>
+    <article class="metric-card">
+        <p>Offline</p>
+        <strong class="status-offline">{{ counts.offline }}</strong>
+    </article>
+    <article class="metric-card">
+        <p>Locations</p>
+        <strong>{{ counts.locations }}</strong>
+    </article>
+</section>
+
+<section class="panel">
+    <div class="panel-heading">
+        <div>
+            <p class="eyebrow">Inventory</p>
+            <h2>Device status</h2>
+        </div>
+        <a class="text-link" href="{% url 'device_list' %}">View inventory</a>
+    </div>
+    <p class="panel-copy">Review every monitored device, or open the inventory to search and filter the complete list.</p>
+</section>
+{% endblock %}
